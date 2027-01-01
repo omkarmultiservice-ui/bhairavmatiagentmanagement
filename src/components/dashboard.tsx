@@ -1,5 +1,5 @@
-import DealWorkspace from "./deal-workspace";
 "use client";
+import DealWorkspace from "./deal-workspace";
 import {useCallback,useEffect,useMemo,useState} from "react";
 import {Building2,LayoutDashboard,Users,MapPinned,House,Search,Plus,RefreshCw,Pencil,Trash2,CheckCircle2,CircleAlert,LogOut,Menu,X,ChevronRight,MapPin,ShieldCheck,Workflow,History,ArrowRight,LockKeyhole} from "lucide-react";
 type Section="overview"|"agents"|"areas"|"properties"|"sale-deals"|"rental-deals";type Row=Record<string,any>&{id:number};type ApiResult={data?:Row[]|Row;id?:number;error?:string;message?:string};
