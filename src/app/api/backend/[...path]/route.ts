@@ -1,0 +1,7 @@
+import { NextRequest, NextResponse } from "next/server";
+import { hasAdminSession } from "@/lib/demo-auth";
+import { getServerConfig } from "@/lib/server-config";
+export const runtime="nodejs";
+type Context={params:Promise<{path:string[]}>};
+async function proxy(req:NextRequest,context:Context){if(!(await hasAdminSession()))return NextResponse.json({error:"Admin session required."},{status:401});let cfg;try{cfg=getServerConfig();}catch(e){return NextResponse.json({error:e instanceof Error?e.message:"Backend configuration error."},{status:503});}const {path}=await context.params;const target=new URL(`${cfg.base}/api/v1/${path.map(encodeURIComponent).join("/")}`);target.search=req.nextUrl.search;const headers=new Headers({Authorization:`Bearer ${cfg.token}`,"x-organization-id":cfg.organizationId,Accept:"application/json"});const contentType=req.headers.get("content-type");if(contentType)headers.set("content-type",contentType);try{const upstream=await fetch(target,{method:req.method,headers,body:["GET","HEAD"].includes(req.method)?undefined:await req.text(),cache:"no-store"});const text=await upstream.text();return new NextResponse(text,{status:upstream.status,headers:{"content-type":upstream.headers.get("content-type")||"application/json","cache-control":"no-store"}});}catch{return NextResponse.json({error:"Unable to reach the backend API."},{status:502});}}
+export const GET=proxy;export const POST=proxy;export const PATCH=proxy;export const PUT=proxy;export const DELETE=proxy;
