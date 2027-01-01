@@ -32,3 +32,6 @@ The access-code gate is a temporary setup gate, not production user authenticati
 ## Deals workflow UI
 
 The Deals menu now loads the backend deal list and provides a workflow workspace with current-stage details and stage-history inspection for each deal. When no deals exist, it displays an empty pipeline state and a workflow preview. Stage changes are intentionally disabled until the backend exposes a secure transactional stage-transition endpoint that validates allowed transitions, records history/activity, and enforces deal resource locks. The current backend only exposes GET `/api/v1/deals/:id/stage` for stage inspection; do not enable stage mutation in the UI before the backend transition route is implemented.
+
+
+The workspace provides separate **Sale Deals** and **Rental Deals** pages. Each page filters the shared deal API by its own deal type and shows only its corresponding pipeline, stage details, and history. The two workflows remain distinct in the UI; backend transition safeguards are still required before enabling stage changes.
