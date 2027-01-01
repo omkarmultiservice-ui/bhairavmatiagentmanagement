@@ -7,3 +7,32 @@
 
 .deal-create-form{margin:0 18px 20px;padding:18px;border:1px solid var(--line);border-radius:12px;background:#fbfdfb}.deal-create-form>.form-grid{margin:15px 0}.deal-create-form label,.quick-create label,.stage-action-content>label{display:grid;gap:6px;font-size:10px;font-weight:700;color:#68786d}.deal-create-form input,.deal-create-form select,.quick-create input,.stage-action-content textarea{width:100%;min-width:0;border:1px solid #dfe7e0;border-radius:7px;padding:10px;background:#fff;color:#26362e;font:inherit;font-size:12px}.quick-create{margin-top:13px;padding:14px;border:1px solid var(--line);border-radius:9px;background:#fff;display:grid;gap:10px}.quick-create h4{margin:0;font:700 12px Manrope}.stage-action-content>label{margin-top:12px}.stage-action-content textarea{min-height:70px;resize:vertical}.deal-create-form .toolbar-actions{margin-top:12px;flex-wrap:wrap}
 @media(max-width:760px){.deal-create-form{margin:0 10px 15px;padding:13px}.deal-create-form .toolbar-actions{align-items:stretch;flex-direction:column}.deal-create-form .toolbar-actions button{width:100%}}
+
+
+/* Deal workflow stages: wrap all 8/9 stages within the available width. */
+.workflow-preview{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:stretch;
+  justify-content:stretch;
+  gap:12px;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+}
+.workflow-node{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+@media (max-width:900px){
+  .workflow-preview{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media (max-width:640px){
+  .workflow-preview{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+  .workflow-node{padding:12px;}
+}
+@media (max-width:380px){
+  .workflow-preview{grid-template-columns:1fr;}
+}
