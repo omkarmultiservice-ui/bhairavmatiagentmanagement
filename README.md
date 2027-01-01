@@ -28,3 +28,7 @@ The access-code gate is a temporary setup gate, not production user authenticati
 `npm run dev`
 `npm run typecheck`
 `npm run build`
+
+## Deals workflow UI
+
+The Deals menu now loads the backend deal list and provides a workflow workspace with current-stage details and stage-history inspection for each deal. When no deals exist, it displays an empty pipeline state and a workflow preview. Stage changes are intentionally disabled until the backend exposes a secure transactional stage-transition endpoint that validates allowed transitions, records history/activity, and enforces deal resource locks. The current backend only exposes GET `/api/v1/deals/:id/stage` for stage inspection; do not enable stage mutation in the UI before the backend transition route is implemented.
