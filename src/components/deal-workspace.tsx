@@ -3,7 +3,7 @@ import {useCallback,useEffect,useState} from "react";
 import {Plus,Workflow,History,ArrowRight,X} from "lucide-react";
 
 type Row=Record<string,any>&{id:number};
-type ApiResult={data?:Row[]|Row;id?:number;error?:string};
+type ApiResult={data?:Row[]|Row;id?:number;error?:string;workforce?:{admin?:Row|null;ai_agents?:Row[];ai_agents_reporting_to_admin?:Row[]}};
 type Api=(path:string,init?:RequestInit)=>Promise<ApiResult>;
 
 export default function DealWorkspace({dealType,deals,api,onRefresh,onNotice}:{dealType:"SALE"|"RENTAL";deals:Row[];api:Api;onRefresh:()=>Promise<void>;onNotice:(v:{kind:"success"|"error";text:string}|null)=>void}) {
